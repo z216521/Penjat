@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Prototip Joc del Penjat</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+    <script>
+        var Paraula = "";
+        var Vides = 7;
+        var Lletres = "";
+    
+    function comprobar(){    
+            var lletra = document.getElementById("lletra").value;
+            document.getElementById("lletra").value = "";
+            lletra = lletra.toLowerCase();
+       
+        // Accés a tots els accents de cada vocal i la seva lletra definifda.
+        switch (lletra){
+        case "á":
+        case "à":
+            lletra = "a";
+            break;
+        case "é":
+        case "è":
+            lletra = "e";
+            break;
+        case "í":
+        case "ì":
+            lletra = "i";
+            break;
+        case "ó":
+        case "ò":
+            lletra = "o";
+            break;
+        case "ú":
+        case "ù":
+            lletra = "u";
+            break;
+    }
+            // Incloure la lletra "a" fins la "m", també incloure la "ç".
+            if (((lletra >= "a") && (lletra <= "m")) || (lletra == "ç"))  {
+                alert("has acertat");
+                // En la paraula posar un espai per diferenciar millor cada lletra.
+                Paraula = Paraula + lletra + " ";
+                document.getElementById("Paraula").innerHTML = Paraula;
+            
+            // Incloure de la lletra "n" fins la "z", també incloure la "ñ.
+            } else {
+                 if (((lletra >= "n") && (lletra <= "z")) || (lletra == "ñ")) {
+                alert("has fallat");
+                Lletres = Lletres + lletra + " ";
+                document.getElementById("Lletres").innerHTML = Lletres;
+                // Restar 1 vida per cada lletra fallida.
+                Vides = Vides - 1;
+                document.getElementById("Vides").innerHTML = Vides;
+              }
+
+            // Per als nombres.
+            else {
+                window.alert("caracter incorrecto");
+            }
+    } 
+            
+            // Si arribes a 0 vides (alert: has perdut) i funció d'atura.
+            if (Vides <= 0) {
+                window.alert("has perdut");
+                atura();
+            // Si omples el 14 espais de la Paraula, surti alert: has guanyat. 
+            // 14 perquè s'incloien els espais + 7 vides (7 espais + 7 vides = 14). 
+            } else {
+                if (Paraula.length >= 14){
+                window.alert("has guanyat");
+                atura();
+              }
+            }
+       }
+         // Funció d'atura el progra, una vegada haver guanyat o perdut.
+         function atura(){
+          document.getElementById("lletra").disabled = true;
+          document.getElementById("comprobar").disabled = true;
+       }
+      </script>
+    </head>
+    <body>
+        <h1>Prototip Joc del Penjat</h1>
+          
+            <input type="text" id="lletra" name="lletra" maxlength="1" placeholder="Escriu una lletra minúscula">
+            <button id="comprobar" onclick="comprobar()">comprobar</button>
+            
+           
+         
+        <h2>Paraula</h2>
+        <div id= "Paraula">_ _ _ _ _ _ _</div>
+        <h2>Vides</h2>
+        <div id= "Vides">_</div>
+         <h2>Lletres errades</h2>
+        <div id= "Lletres">_ _ _ _ _ _ _</div>
+        <h3>Crèdits: <a href="https://penjat-github.netlify.app/prototip.html">El joc des Penjat</a></h3>
+    </body>    
+</html>
