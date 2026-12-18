@@ -93,7 +93,7 @@
            document.getElementById("ahorcado_5").hidden = true;
            document.getElementById("ahorcado_6").hidden = true;
          }
-         // Mostram la imatge que correspondi
+         // Mostram la imatge que correspondi que correspondi amb les vides
           function MostraImatge(){
             switch(Vides){
                 case 6:
@@ -125,4 +125,8 @@
                   break;
             }  
          }
-   
+        // Amagam les imatges del moix, la imatge 2 i la 3
+        function Amagamoix(){
+           document.getElementById("disfraz3").hidden = true; 
+           document.getElementById("disfraz2").hidden = true;
+       }
